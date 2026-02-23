@@ -1,0 +1,54 @@
+<div style="width: 400px; margin: auto; text-align: center; margin-top: 40px;">
+
+  <h2>Retiro de Efectivo</h2>
+
+  <!-- FORMULARIO -->
+  <form (ngSubmit)="retirar()" *ngIf="!resultado">
+
+    <div style="margin-top: 20px;">
+      <input
+        type="number"
+        [(ngModel)]="monto"
+        name="monto"
+        placeholder="Ingrese el monto"
+        required
+        min="1"
+        style="padding: 8px; width: 70%;"
+      />
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button type="submit" style="padding: 8px 20px;">
+        Retirar
+      </button>
+    </div>
+
+  </form>
+
+
+  <!-- RESULTADO DEL RETIRO -->
+  <div *ngIf="resultado" style="margin-top: 30px;">
+
+    <h3 style="color: green;">Retiro exitoso ✅</h3>
+
+    <h4>Billetes entregados:</h4>
+
+    <div *ngFor="let b of billetesArray" style="margin-top: 5px;">
+      {{ b.valor | currency:'MXN' }}  x  {{ b.cantidad }}
+    </div>
+
+    <div style="margin-top: 20px;">
+      <button (click)="irASaldo()" style="padding: 8px 20px;">
+        Ver saldo actualizado
+      </button>
+    </div>
+
+  </div>
+
+
+  <!-- MENSAJE DE ERROR -->
+  <div *ngIf="error" style="margin-top: 20px; color: red;">
+    {{ error }}
+  </div>
+
+</div>

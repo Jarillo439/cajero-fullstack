@@ -1,0 +1,45 @@
+<div style="width: 400px; margin: auto; text-align: center; margin-top: 40px;">
+
+    <h2>Consulta de Saldo</h2>
+
+    <!-- SALDO TOTAL -->
+    <div *ngIf="saldo !== null" style="margin-top:20px;">
+        <h3>Saldo disponible:</h3>
+        <p style="font-size: 24px; font-weight: bold;">
+            {{ saldo | currency:'MXN' }}
+        </p>
+    </div>
+
+    <!-- TABLA DE DENOMINACIONES -->
+    <div style="margin-top:30px;">
+        <h4>Billetes y monedas disponibles:</h4>
+
+        <table border="1" width="100%" style="margin-top:15px; border-collapse: collapse;">
+            <thead>
+                <tr style="background-color:#f2f2f2;">
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Cantidad Disponible</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let d of dinero">
+                    <td>{{ d.tipo }}</td>
+                    <td>{{ d.valor | currency:'MXN' }}</td>
+                    <td>{{ d.cantidad }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- BOTÓN VOLVER -->
+    <div style="margin-top:30px;">
+
+        <button (click)="volver()">
+            Volver a Retirar
+        </button>
+
+    </div>
+
+</div>
